@@ -1018,12 +1018,15 @@ input::placeholder,textarea::placeholder{color:#A3ABB5}
       markDirty();
       showToast('사진이 저장소에 올라갔습니다. 아래 ‘저장하고 웹 반영’을 눌러 주세요.');
     }).catch(function(err){
+      var failMsg = (err && err.status === 403)
+        ? '사진을 올릴 권한이 없습니다. 토큰의 Contents 권한을 Read and write로 설정해 주세요.'
+        : (err && err.message ? err.message : String(err));
       state.uploadStatus[item.id] = {
-        text: '사진 업로드 실패: ' + (err.message || String(err)),
+        text: '사진 업로드 실패: ' + failMsg,
         cls: 'err'
       };
       renderGallery();
-      showToast('사진을 올리지 못했습니다: ' + (err.message || String(err)), 6000);
+      showToast('사진을 올리지 못했습니다: ' + failMsg, 6000);
     });
   }
 
