@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070A">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>내지브로 웹 관리자</title>
+<style>
+:root{
+  --dark:#05070A;
+  --ink:#222222;
+  --ink-2:#4B5563;
+  --muted:#7B8590;
+  --line:#E6E3DE;
+  --bg:#F5F6F8;
+  --card:#FFFFFF;
+  --blue:#007BFF;
+  --blue-dark:#0063D1;
+  --blue-soft:#EFF6FF;
+  --danger:#C62828;
+  --ok:#0B7A3E;
+  --r-lg:18px;
+  --r-md:12px;
+  --wrap:920px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-0.01em;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+body:not(.has-bar){padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
+[hidden]{display:none !important}
+a{color:var(--blue)}
+
+/* ── 상단 헤더 ─────────────────────────────────────────── */
+.top{
+  position:sticky;top:0;z-index:40;background:var(--dark);color:#fff;
+  padding-top:env(safe-area-inset-top);
+}
+.top-inner{
+  max-width:var(--wrap);margin:0 auto;min-height:58px;padding:8px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.top-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;min-width:0}
+.top-brand svg{width:26px;height:26px;flex:none;color:var(--blue)}
+.top-brand span{font-size:17px;font-weight:800;letter-spacing:-0.04em;white-space:nowrap}
+.top-brand em{font-style:normal;font-weight:600;color:#93C5FD;font-size:13.5px;margin-left:4px}
+.top-link{
+  flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+  border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;
+}
+.top-link:hover{background:rgba(255,255,255,.22)}
+
+/* ── 본문 ─────────────────────────────────────────────── */
+.page{max-width:var(--wrap);margin:0 auto;padding:18px 14px 0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04);
+}
+.card + .card{margin-top:14px}
+h1{font-size:22px;line-height:1.3;letter-spacing:-0.04em;margin:0 0 8px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-0.035em;margin:0 0 6px}
+h2 + .hint{margin-top:0}
+.hint{margin:0 0 16px;font-size:14px;color:var(--ink-2);line-height:1.6}
+.help{font-size:12.5px;color:var(--muted);line-height:1.55}
+.msg{margin:12px 0 0;min-height:22px;font-size:14.5px;font-weight:600;line-height:1.5}
+.msg.err{color:var(--danger)}
+.msg.ok{color:var(--ok)}
+.msg.info{color:var(--ink-2)}
+
+/* ── 로그인 화면 ───────────────────────────────────────── */
+.auth-card{max-width:540px;margin:8px auto 0}
+.auth-card .field{margin-bottom:12px}
+.security-note{
+  margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#F7F9FC;
+  border:1px solid #E4EBF5;font-size:13px;color:var(--ink-2);line-height:1.6;
+}
+.guide{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#FAF9F8;overflow:hidden}
+.guide summary{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:50px;padding:10px 14px;cursor:pointer;list-style:none;
+  font-size:14.5px;font-weight:700;color:var(--ink);
+}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"＋";font-size:18px;font-weight:600;color:var(--blue);flex:none}
+.guide[open] summary::after{content:"－"}
+.guide-body{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.guide ol{margin:12px 0 0;padding-left:20px;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.guide ol li{margin-bottom:4px}
+.guide code{background:#EEF1F5;border-radius:5px;padding:1px 5px;font-size:12.5px;color:#1F2937;word-break:break-all}
+.guide-link{
+  display:inline-flex;align-items:center;min-height:44px;margin-top:6px;
+  font-size:14px;font-weight:700;text-decoration:none;color:var(--blue);
+}
+.guide-warn{margin:10px 0 0;font-size:12.5px;color:var(--danger);line-height:1.6}
+
+/* ── 폼 요소 ───────────────────────────────────────────── */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.label{font-size:14px;font-weight:700;color:#333B45;line-height:1.4}
+input[type="text"],input[type="tel"],input[type="url"],input[type="password"],textarea,select{
+  width:100%;min-height:48px;padding:10px 14px;
+  border:1px solid #D8DCE2;border-radius:12px;background:#fff;color:var(--ink);
+  font-size:16px;line-height:1.5;appearance:none;-webkit-appearance:none;
+}
+textarea{min-height:74px;padding:12px 14px;resize:vertical}
+select{
+  padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235A626C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,123,255,.18);
+}
+input::placeholder,textarea::placeholder{color:#A3ABB5}
+
+/* ── 버튼 ─────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:0 18px;border-radius:12px;border:1px solid transparent;
+  font-size:16px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;
+  cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:background-color .15s ease,border-color .15s ease,transform .1s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{background:#fff;border-color:#D5DAE1;color:var(--ink)}
+.btn-ghost:hover{border-color:#B9C0CA;background:#FAFBFC}
+.btn-danger-ghost{background:#fff;border-color:#F1C4C4;color:var(--danger)}
+.btn-danger-ghost:hover{background:#FDF4F4}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{min-height:44px;font-size:14px;padding:0 12px;border-radius:11px}
+.btn-block{width:100%}
+.btn-lg{min-height:54px;font-size:17px}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;padding:0;border-radius:11px;border:1px solid #D5DAE1;
+  background:#fff;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;
+}
+.icon-btn:hover{border-color:#B9C0CA;background:#FAFBFC}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:focus-visible,.icon-btn:focus-visible,summary:focus-visible,.tab:focus-visible,a:focus-visible{
+  outline:3px solid rgba(0,123,255,.4);outline-offset:2px;
+}
+
+/* ── 연결 상태 바 ─────────────────────────────────────── */
+.conn-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.conn-info{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);min-width:0}
+.conn-info b{color:var(--ink);word-break:break-all}
+.dot{width:9px;height:9px;border-radius:50%;background:#22C55E;flex:none;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+
+/* ── 탭 ───────────────────────────────────────────────── */
+.tabs{
+  position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:30;
+  display:flex;gap:4px;padding:4px;margin:0 0 12px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  box-shadow:0 4px 14px rgba(16,24,40,.05);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:46px;padding:0 12px;border:0;border-radius:10px;background:transparent;
+  color:var(--ink-2);font-size:14px;font-weight:700;letter-spacing:-0.02em;
+  cursor:pointer;white-space:nowrap;
+}
+.tab[aria-selected="true"]{background:var(--blue-soft);color:var(--blue-dark)}
+.tab-count{
+  display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;background:#E7EDF5;color:#4B5563;font-size:11.5px;font-weight:800;
+}
+.tab[aria-selected="true"] .tab-count{background:#D7E8FF;color:var(--blue-dark)}
+
+/* ── 로딩/오류 ────────────────────────────────────────── */
+.state-card{text-align:center;padding:28px 16px}
+.state-card p{margin:0 0 14px;font-size:15px;color:var(--ink-2)}
+
+/* ── 기본 정보 폼 ─────────────────────────────────────── */
+.panel h2{margin-top:4px}
+.panel h2 + .hint{margin-top:0}
+#panel-info h2:not(:first-child){margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:6px}
+.field-wide{grid-column:1 / -1}
+#panel-info > .field{margin-top:14px}
+
+/* ── 갤러리 편집목록 ──────────────────────────────────── */
+.g-list{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.g-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.g-item.is-open{border-color:#BFD9FF;box-shadow:0 4px 16px rgba(0,123,255,.08)}
+.g-item-head{display:flex;gap:12px;padding:12px;align-items:flex-start}
+.g-thumb{
+  position:relative;flex:none;width:78px;height:60px;border-radius:10px;overflow:hidden;
+  background:#EEF1F4;display:flex;align-items:center;justify-content:center;
+}
+.g-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.g-thumb .noimg{font-size:11px;color:#98A0A9}
+.g-thumb-badge{
+  position:absolute;left:4px;bottom:4px;padding:2px 6px;border-radius:999px;
+  background:rgba(5,7,10,.66);color:#fff;font-size:9.5px;font-weight:700;line-height:1.3;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.g-item-title{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.g-num{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--blue-soft);
+  color:var(--blue-dark);font-size:11.5px;font-weight:800;align-self:flex-start;
+}
+.g-item-title strong{font-size:15px;line-height:1.42;letter-spacing:-0.02em;word-break:keep-all;overflow-wrap:anywhere}
+.g-item-title strong.is-empty{color:#98A0A9;font-weight:600}
+.g-meta{font-size:12.5px;color:var(--muted)}
+.g-item-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px;align-items:center}
+.g-item-actions .spacer{flex:1 1 0;min-width:0}
+.confirm-row{
+  margin:0 12px 12px;padding:12px;border-radius:12px;background:#FDF1F1;border:1px solid #F3C4C4;
+  font-size:13.5px;color:#7F1D1D;line-height:1.55;
+}
+.confirm-row .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.g-item-body{padding:0 12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.g-item-body .field:first-child{margin-top:14px}
+.upload-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.upload-btn{position:relative;overflow:hidden}
+.upload-btn:focus-within{outline:3px solid rgba(0,123,255,.4);outline-offset:2px}
+.file-input{
+  position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;left:0;top:0;
+}
+.upload-status{font-size:12.5px;color:var(--muted);line-height:1.5;min-width:0;word-break:break-all}
+.upload-status.ok{color:var(--ok);font-weight:600}
+.upload-status.err{color:var(--danger);font-weight:600}
+.switch-row{
+  position:relative;display:flex;gap:12px;align-items:flex-start;
+  min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  background:#FAF9F8;cursor:pointer;
+}
+.switch-row input{position:absolute;opacity:0;width:1px;height:1px;left:8px;top:8px}
+.switch-ui{
+  flex:none;width:48px;height:28px;border-radius:999px;background:#C9CED6;position:relative;
+  transition:background-color .15s ease;margin-top:1px;
+}
+.switch-ui::after{
+  content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .15s ease;
+}
+.switch-row input:checked + .switch-ui{background:var(--blue)}
+.switch-row input:checked + .switch-ui::after{transform:translateX(20px)}
+.switch-row input:focus-visible + .switch-ui{outline:3px solid rgba(0,123,255,.4);outline-offset:2px}
+.switch-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.switch-text b{font-size:14.5px;line-height:1.4;letter-spacing:-0.02em}
+.switch-text small{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ── 저장 패널 ────────────────────────────────────────── */
+.save-box{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.save-state{
+  margin:2px 0;min-height:24px;font-size:14.5px;font-weight:600;line-height:1.55;
+  color:var(--ink-2);padding:0;
+}
+.save-state.ok{
+  color:var(--ok);background:#EEF9F2;border:1px solid #BFE6CD;border-radius:12px;
+  padding:12px 14px;font-size:15px;
+}
+.save-state.err{
+  color:var(--danger);background:#FDF1F1;border:1px solid #F3C4C4;border-radius:12px;
+  padding:12px 14px;font-size:14.5px;
+}
+.save-meta{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--muted);
+}
+.save-meta .btn{align-self:flex-start}
+
+/* ── 하단 고정 저장바 ─────────────────────────────────── */
+.savebar{
+  position:fixed;left:0;right:0;bottom:0;z-index:35;
+  background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 -6px 20px rgba(16,24,40,.07);
+}
+.savebar-inner{
+  max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.savebar-state{font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.45;min-width:0}
+.savebar-state.dirty{color:#9A5B00}
+.savebar-state.ok{color:var(--ok)}
+.savebar .btn{flex:none}
+
+/* ── 토스트 ───────────────────────────────────────────── */
+.toast{
+  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+  z-index:60;max-width:min(92vw,460px);padding:12px 16px;border-radius:12px;
+  background:#111827;color:#fff;font-size:14px;font-weight:600;line-height:1.5;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease,visibility .2s ease;text-align:center;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ── 넓은 화면 ────────────────────────────────────────── */
+@media (min-width:720px){
+  .page{padding:26px 20px 0}
+  .card{padding:26px 28px}
+  h1{font-size:26px}
+  h2{font-size:20px}
+  .form-grid{gap:16px}
+  .g-thumb{width:110px;height:82px}
+  .g-item-head{padding:16px}
+  .g-item-actions{padding:0 16px 14px}
+  .g-item-body{padding:0 16px 20px}
+  .g-list{gap:14px}
+}
+@media (max-width:480px){
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .top-brand em{display:none}
+  .savebar .btn{padding:0 14px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="top-brand" href="https://youngseo831016.github.io/naejibro/" target="_blank" rel="noopener" aria-label="내지브로 홈페이지 열기">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M3.6 14.4 16 4l12.4 10.4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.8 13.6v14.2h18.4V13.6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+        <path d="M12.2 27.8v-7.2h7.6v7.2" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+      </svg>
+      <span>내지브로 <em>웹 관리자</em></span>
+    </a>
+    <a class="top-link" href="https://youngseo831016.github.io/naejibro/" target="_blank" rel="noopener">홈페이지 보기 ↗</a>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ══ 로그인 화면 ═══════════════════════════════════════ -->
+  <section id="authView" class="card auth-card" aria-labelledby="authTitle">
+    <h1 id="authTitle">관리자 로그인</h1>
+    <p class="hint">GitHub 토큰을 넣고 확인하면, 홈페이지 문구·사업자 정보·시공 사진을 이 화면에서 바로 고칠 수 있습니다.</p>
+
+    <form id="authForm" novalidate>
+      <label class="field" for="tokenInput">
+        <span class="label">GitHub 토큰 (Fine-grained Personal Access Token)</span>
+        <input id="tokenInput" name="token" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_..." aria-describedby="authMsg">
+      </label>
+      <button class="btn btn-primary btn-block" id="authBtn" type="submit">토큰 확인하고 시작</button>
+      <p class="msg info" id="authMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="security-note">🔒 토큰은 <b>이 브라우저에만</b> 저장되며(localStorage), 홈페이지 파일에는 절대 저장되지 않습니다. 공용 기기에서는 사용 후 <b>로그아웃(토큰 삭제)</b>을 눌러 주세요.</p>
+
+    <details class="guide" id="tokenGuide">
+      <summary>처음 쓰시는 분: GitHub 토큰 1분 발급 방법</summary>
+      <div class="guide-body">
+        <ol>
+          <li>GitHub에 로그인하고, 오른쪽 위 프로필 사진 → <b>Settings</b>로 들어갑니다.</li>
+          <li>왼쪽 메뉴 맨 아래 <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>를 누릅니다.</li>
+          <li><b>Token name</b>은 아무거나(예: <code>naejibro-admin</code>), <b>Expiration</b>은 사용할 기간(예: 90일)을 고릅니다.</li>
+          <li><b>Repository access</b>에서 <b>Only select repositories</b>를 고르고 <code>youngseo831016/naejibro</code>를 선택합니다.</li>
+          <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b>를 <b>Read and write</b>로 바꿉니다. (Metadata는 자동으로 Read only)</li>
+          <li>맨 아래 <b>Generate token</b>를 누르고, 화면에 나오는 <code>github_pat_...</code> 토큰을 복사해 위 칸에 붙여넣습니다.</li>
+        </ol>
+        <p class="guide-warn">토큰은 비밀번호와 같습니다. 다른 사람에게 보여 주거나 메신저·메모에 남기지 마세요. 이 관리자 화면은 토큰을 저장소 파일에 절대 저장하지 않습니다.</p>
+        <a class="guide-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 발급 페이지 열기 ↗</a>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══ 관리자 화면 ═══════════════════════════════════════ -->
+  <section id="appView" hidden>
+
+    <div class="conn-bar">
+      <div class="conn-info">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="conn-text">연결됨 · <b>youngseo831016/naejibro</b></span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">로그아웃(토큰 삭제)</button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="관리자 메뉴">
+      <button class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" type="button">기본 정보 &amp; 문구</button>
+      <button class="tab" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" tabindex="-1" type="button">시공 사진 갤러리 <span class="tab-count" id="galleryTabCount">0</span></button>
+      <button class="tab" role="tab" id="tab-save" aria-controls="panel-save" aria-selected="false" tabindex="-1" type="button">저장 및 웹 반영</button>
+    </nav>
+
+    <div id="loadState" class="card state-card" role="status" aria-live="polite">
+      <p>저장소에서 최신 내용을 불러오는 중…</p>
+    </div>
+
+    <div id="loadError" class="card state-card" hidden>
+      <p id="loadErrorMsg" role="alert"></p>
+      <button class="btn btn-primary" id="retryLoadBtn" type="button">다시 불러오기</button>
+    </div>
+
+    <div id="editor" hidden>
+
+      <!-- ── 탭 1: 기본 정보 & 문구 ─────────────────────── -->
+      <section class="panel card" id="panel-info" role="tabpanel" aria-labelledby="tab-info">
+        <h2>기본 정보</h2>
+        <p class="hint">사업자 정보와 연락처입니다. 저장하면 홈페이지의 전화·문자 버튼, 히어로, 푸터에 함께 반영됩니다.</p>
+        <div class="form-grid">
+          <label class="field">
+            <span class="label">상호</span>
+            <input data-bind="brand.name" type="text" autocomplete="off" placeholder="예: 내지브로">
+          </label>
+          <label class="field">
+            <span class="label">담당자</span>
+            <input data-bind="brand.manager" type="text" autocomplete="off" placeholder="예: 윤영서 팀장">
+          </label>
+          <label class="field">
+            <span class="label">전화번호</span>
+            <input data-bind="brand.phone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-9289-3696">
+          </label>
+          <label class="field">
+            <span class="label">블로그 주소</span>
+            <input data-bind="brand.blogUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://blog.naver.com/...">
+          </label>
+          <label class="field">
+            <span class="label">사업자등록번호</span>
+            <input data-bind="brand.businessNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="000-00-00000">
+          </label>
+          <label class="field">
+            <span class="label">주소</span>
+            <input data-bind="brand.address" type="text" autocomplete="off">
+          </label>
+          <label class="field field-wide">
+            <span class="label">서비스 지역</span>
+            <input data-bind="brand.serviceAreas" type="text" autocomplete="off" placeholder="예: 안산 · 시흥 · 화성 남양">
+          </label>
+        </div>
+
+        <h2>홈 화면 첫 문구</h2>
+        <label class="field">
+          <span class="label">히어로 제목</span>
+          <textarea data-bind="hero.title" rows="2" placeholder="쉽고 확실한 집수리&#10;정답은 내지브로"></textarea>
+          <span class="help">줄바꿈으로 줄을 나눕니다. 상호 이름이 들어간 부분은 파란 그라데이션으로 강조됩니다.</span>
+        </label>
+        <label class="field" style="margin-top:14px">
+          <span class="label">히어로 부제</span>
+          <input data-bind="hero.subtitle" type="text" autocomplete="off" placeholder="견적부터 시공까지 내지브로가 알아서">
+        </label>
+        <label class="field" style="margin-top:14px">
+          <span class="label">한 줄 공지 / 단가 안내</span>
+          <input data-bind="hero.notice" type="text" autocomplete="off" placeholder="예: 사진·현장 점검 무료 · 견적비 0원">
+          <span class="help">홈 화면 히어로(첫 화면) 부제 아래에 표시됩니다. 비워 두면 표시하지 않습니다.</span>
+        </label>
+      </section>
+
+      <!-- ── 탭 2: 시공 사진 갤러리 ─────────────────────── -->
+      <section class="panel card" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" hidden>
+        <h2>시공 사진 갤러리</h2>
+        <p class="hint">사진·제목·지역·시공 전후·작업 내용을 고치고, 순서를 바꾸거나 새 시공 사진을 추가할 수 있습니다. 새 사진은 고르는 즉시 저장소에 올라가며, ‘저장하고 웹 반영’을 눌러야 홈페이지에 적용됩니다.</p>
+        <div id="galleryList" class="g-list"></div>
+        <button class="btn btn-ghost btn-block" id="addGalleryBtn" type="button">＋ 새 시공 사진 추가</button>
+      </section>
+
+      <!-- ── 탭 3: 저장 및 웹 반영 ──────────────────────── -->
+      <section class="panel card" id="panel-save" role="tabpanel" aria-labelledby="tab-save" hidden>
+        <h2>저장 및 웹 반영</h2>
+        <p class="hint">‘지금 저장하고 웹에 반영’을 누르면 <b>youngseo831016/naejibro</b> 저장소의 <code>site-config.json</code>이 새 내용으로 업데이트됩니다. GitHub Pages가 약 30~60초 뒤 홈페이지에 새 내용을 반영합니다.</p>
+        <div class="save-box">
+          <button class="btn btn-primary btn-block btn-lg" id="saveBtn" type="button">지금 저장하고 웹에 반영</button>
+          <p class="save-state" id="saveState" role="status" aria-live="polite"></p>
+          <a class="btn btn-ghost btn-block" id="openSiteLink" href="https://youngseo831016.github.io/naejibro/" target="_blank" rel="noopener">홈페이지 열기 ↗</a>
+          <p class="help">저장 완료 후 약 30~60초 기다렸다가 홈페이지를 새로고침하면 바뀐 내용을 확인할 수 있습니다.</p>
+        </div>
+        <div class="save-meta">
+          <span id="lastSavedText">아직 이 화면에서 저장한 기록이 없습니다.</span>
+          <button class="btn btn-ghost btn-sm" id="reloadBtn" type="button">저장소에서 최신 내용 다시 불러오기</button>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<!-- ══ 하단 고정 저장바 ═════════════════════════════════ -->
+<div class="savebar" id="savebar" hidden>
+  <div class="savebar-inner">
+    <span class="savebar-state" id="barState">변경사항 없음</span>
+    <button class="btn btn-primary" id="barSaveBtn" type="button">저장하고 웹 반영</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ══ 설정 ═══════════════════════════════════════════════ */
+  var OWNER = 'youngseo831016';
+  var REPO = 'naejibro';
+  var BRANCH = 'main';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+  var SITE_URL = 'https://youngseo831016.github.io/naejibro/';
+  var TOKEN_KEY = 'naejibro_admin_token_v1';
+  var CONFIG_PATH = 'site-config.json';
+  var MAX_SIDE = 1280;
+  var JPEG_QUALITY = 0.85;
+
+  var DEFAULT_CATEGORY_FIELD = { fan:'fan', paper:'paper', molding:'molding_ceiling', deco:'deco', waterproof:'roof', bathkitchen:'bath' };
+
+  var state = {
+    token: null,
+    sha: null,
+    config: null,
+    dirty: false,
+    saving: false,
+    tab: 'info',
+    openIds: new Set(),
+    confirmDeleteId: null,
+    confirmReload: false,
+    previews: {},      /* id -> objectURL (저장 전 미리보기, 직렬화하지 않음) */
+    uploadStatus: {},  /* id -> { text, cls } */
+    lastSavedAt: null,
+    reloadTimer: null
+  };
+
+  /* ══ DOM 도우미 ═════════════════════════════════════════ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function getPath(obj, path){
+    return String(path).split('.').reduce(function(o, k){ return (o == null) ? undefined : o[k]; }, obj);
+  }
+  function setPath(obj, path, value){
+    var keys = String(path).split('.');
+    var cur = obj;
+    for(var i = 0; i < keys.length - 1; i++){
+      if(!cur[keys[i]] || typeof cur[keys[i]] !== 'object') cur[keys[i]] = {};
+      cur = cur[keys[i]];
+    }
+    cur[keys[keys.length - 1]] = value;
+  }
+  function pad2(n){ return n < 10 ? '0' + n : String(n); }
+  function timeText(d){ return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+
+  var toastEl = $('toast');
+  var toastTimer = null;
+  function showToast(msg, ms){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer){ clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 4500);
+  }
+
+  /* ══ UTF-8 / Base64 ═════════════════════════════════════ */
+  function utf8ToB64(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    var chunk = 0x8000;
+    for(var i = 0; i < bytes.length; i += chunk){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64){
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++){ bytes[i] = bin.charCodeAt(i); }
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function blobToB64(blob){
+    return blob.arrayBuffer().then(function(buf){
+      var bytes = new Uint8Array(buf);
+      var bin = '';
+      var chunk = 0x8000;
+      for(var i = 0; i < bytes.length; i += chunk){
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    });
+  }
+
+  /* ══ GitHub API ═════════════════════════════════════════ */
+  function gh(path, opts, tokenOverride){
+    opts = opts || {};
+    var tok = tokenOverride || state.token;
+    var headers = {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + tok,
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if(opts.body) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body || undefined,
+      cache: 'no-store'
+    }).then(function(res){
+      var jsonP = res.status === 204 ? Promise.resolve(null) : res.json().catch(function(){ return null; });
+      return jsonP.then(function(data){
+        if(!res.ok){
+          var msg = (data && data.message) ? data.message : ('HTTP ' + res.status);
+          var err = new Error(msg);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    }, function(){
+      var err = new Error('네트워크에 연결할 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      err.network = true;
+      throw err;
+    });
+  }
+
+  function verifyToken(tok){
+    return gh('', {}, tok).then(function(data){
+      var perms = data && data.permissions;
+      if(!(perms && perms.push === true)){
+        var e = new Error('이 토큰에는 youngseo831016/naejibro 저장소의 쓰기 권한이 없습니다. Fine-grained 토큰의 Repository access에 이 저장소를 넣고, Contents 권한을 Read and write로 설정해 주세요.');
+        e.code = 'no_push';
+        throw e;
+      }
+      return data;
+    }).catch(function(err){
+      if(err && err.status === 401){
+        var e = new Error('토큰이 올바르지 않거나 만료되었습니다. 토큰을 다시 확인해 주세요.');
+        e.code = 'bad_token';
+        throw e;
+      }
+      if(err && err.status === 404){
+        var e2 = new Error('저장소를 찾을 수 없습니다. 토큰의 Repository access에 youngseo831016/naejibro가 들어 있는지 확인해 주세요.');
+        e2.code = 'not_found';
+        throw e2;
+      }
+      throw err;
+    });
+  }
+
+  function loadRemoteConfig(){
+    showLoadState('loading');
+    return gh('/contents/' + encodeURIComponent(CONFIG_PATH) + '?ref=' + BRANCH).then(function(data){
+      if(!data || !data.content || !data.sha) throw new Error('site-config.json의 내용을 읽지 못했습니다.');
+      var text = b64ToUtf8(data.content);
+      var cfg;
+      try{ cfg = JSON.parse(text); }
+      catch(e){ throw new Error('site-config.json 형식이 올바르지 않습니다: ' + e.message); }
+      if(!cfg || typeof cfg !== 'object') throw new Error('site-config.json 형식이 올바르지 않습니다.');
+      if(!cfg.brand || typeof cfg.brand !== 'object') cfg.brand = {};
+      if(!cfg.hero || typeof cfg.hero !== 'object') cfg.hero = {};
+      if(!Array.isArray(cfg.gallery)) cfg.gallery = [];
+      state.config = cfg;
+      state.sha = data.sha;
+      state.dirty = false;
+      state.confirmDeleteId = null;
+      state.confirmReload = false;
+      state.previews = {};
+      state.uploadStatus = {};
+      fillFormFromConfig();
+      renderGallery();
+      showLoadState('ready');
+      updateSaveUI();
+      updateBar();
+      setSaveMsg('', '');
+    }).catch(function(err){
+      showLoadState('error', err.message || String(err));
+    });
+  }
+
+  function showLoadState(mode, message){
+    var load = $('loadState'), errBox = $('loadError'), editor = $('editor');
+    if(mode === 'loading'){
+      load.hidden = false; errBox.hidden = true; editor.hidden = true;
+      load.querySelector('p').textContent = '저장소에서 최신 내용을 불러오는 중…';
+    } else if(mode === 'error'){
+      load.hidden = true; errBox.hidden = false; editor.hidden = true;
+      $('loadErrorMsg').textContent = '내용을 불러오지 못했습니다. ' + (message || '');
+    } else {
+      load.hidden = true; errBox.hidden = true; editor.hidden = false;
+      $('galleryTabCount').textContent = String(state.config.gallery.length);
+    }
+  }
+
+  /* ══ 로그인 / 로그아웃 ═══════════════════════════════════ */
+  function showAuth(){
+    $('authView').hidden = false;
+    $('appView').hidden = true;
+    $('savebar').hidden = true;
+    document.body.classList.remove('has-bar');
+  }
+  function showApp(){
+    $('authView').hidden = true;
+    $('appView').hidden = false;
+    $('savebar').hidden = false;
+    $('saveBtn').disabled = true;
+    $('barSaveBtn').disabled = true;
+    document.body.classList.add('has-bar');
+    switchTab('info');
+  }
+  function setAuthMsg(text, cls){
+    var el = $('authMsg');
+    el.textContent = text || '';
+    el.className = 'msg ' + (cls || 'info');
+  }
+  function login(tok, fromSaved){
+    state.token = tok;
+    try{ localStorage.setItem(TOKEN_KEY, tok); }catch(e){}
+    showApp();
+    setAuthMsg('');
+    showLoadState('loading');
+    return verifyToken(tok).then(function(){
+      return loadRemoteConfig();
+    }).catch(function(err){
+      if(err && (err.code === 'bad_token')){
+        logout(true);
+        setAuthMsg(err.message, 'err');
+        return;
+      }
+      if(err && err.network){
+        /* 네트워크만 잠시 안 될 때는 저장된 토큰을 지우지 않고 다시 시도 안내 */
+        showLoadState('error', err.message);
+        return;
+      }
+      if(!fromSaved){ logout(true); }
+      setAuthMsg(err.message || '토큰을 확인하지 못했습니다.', 'err');
+      if(fromSaved) logout(true);
+    });
+  }
+  function logout(keepMsg){
+    state.token = null;
+    state.sha = null;
+    state.config = null;
+    state.dirty = false;
+    state.saving = false;
+    state.openIds = new Set();
+    state.previews = {};
+    state.uploadStatus = {};
+    state.lastSavedAt = null;
+    try{ localStorage.removeItem(TOKEN_KEY); }catch(e){}
+    $('tokenInput').value = '';
+    $('galleryList').innerHTML = '';
+    showAuth();
+    if(!keepMsg) setAuthMsg('로그아웃했습니다. 이 브라우저에서 토큰을 삭제했습니다.', 'ok');
+  }
+
+  /* ══ 폼 채우기 / 변경 추적 ═══════════════════════════════ */
+  function fillFormFromConfig(){
+    document.querySelectorAll('[data-bind]').forEach(function(el){
+      var v = getPath(state.config, el.getAttribute('data-bind'));
+      el.value = (v == null) ? '' : String(v);
+    });
+    $('tokenInput').value = '';
+  }
+  function markDirty(){
+    if(!state.dirty){
+      state.dirty = true;
+      setSaveMsg('', '');
+      updateSaveUI();
+    }
+    updateBar();
+  }
+  function updateSaveUI(){
+    var disabled = state.saving || !state.dirty;
+    $('saveBtn').disabled = disabled;
+    $('barSaveBtn').disabled = disabled;
+    $('saveBtn').textContent = state.saving ? '저장 중…' : '지금 저장하고 웹에 반영';
+    $('barSaveBtn').textContent = state.saving ? '저장 중…' : '저장하고 웹 반영';
+    $('galleryTabCount').textContent = state.config ? String(state.config.gallery.length) : '0';
+  }
+  function updateBar(){
+    if(!state.config){ return; }
+    var bar = $('savebar'), barState = $('barState');
+    bar.hidden = false;
+    document.body.classList.add('has-bar');
+    barState.className = 'savebar-state';
+    if(state.saving){ barState.textContent = '저장 중…'; }
+    else if(state.dirty){ barState.textContent = '저장되지 않은 변경사항이 있습니다'; barState.classList.add('dirty'); }
+    else if(state.lastSavedAt){ barState.textContent = '모든 변경사항이 저장되었습니다'; barState.classList.add('ok'); }
+    else { barState.textContent = '변경사항 없음'; }
+    updateSaveUI();
+    var reloadBtn = $('reloadBtn');
+    if(!state.confirmReload) reloadBtn.textContent = '저장소에서 최신 내용 다시 불러오기';
+  }
+  function setSaveMsg(text, cls){
+    var el = $('saveState');
+    el.textContent = text || '';
+    el.className = 'save-state' + (cls ? ' ' + cls : '');
+  }
+
+  /* ══ 탭 ═════════════════════════════════════════════════ */
+  var TAB_IDS = { info: 'tab-info', gallery: 'tab-gallery', save: 'tab-save' };
+  function switchTab(name){
+    if(!TAB_IDS[name]) name = 'info';
+    state.tab = name;
+    Object.keys(TAB_IDS).forEach(function(k){
+      var tab = $(TAB_IDS[k]);
+      var panel = $('panel-' + k);
+      var on = (k === name);
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+      if(on){ try{ tab.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }catch(e){} }
+    });
+  }
+
+  /* ══ 갤러리 목록 렌더 ═══════════════════════════════════ */
+  function categories(){
+    var cats = state.config && Array.isArray(state.config.categories) ? state.config.categories : [];
+    if(!cats.length){
+      cats = [
+        { id:'fan', label:'욕실 환풍기', field:'fan' },
+        { id:'paper', label:'도배·장판', field:'paper' },
+        { id:'molding', label:'천장·바닥 몰딩', field:'molding_ceiling' },
+        { id:'deco', label:'데코타일', field:'deco' },
+        { id:'waterproof', label:'옥상·외벽 방수', field:'roof' },
+        { id:'bathkitchen', label:'화장실·주방', field:'bath' }
+      ];
+    }
+    return cats;
+  }
+  function categoryDef(id){
+    var cats = categories();
+    for(var i = 0; i < cats.length; i++){ if(cats[i].id === id) return cats[i]; }
+    return null;
+  }
+  function toList(arr){
+    if(Array.isArray(arr)) return arr.map(function(x){ return String(x).trim(); }).filter(Boolean);
+    return String(arr == null ? '' : arr).split(/\n|,/).map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+
+  function renderGalleryItem(item, idx, total){
+    var isOpen = state.openIds.has(item.id);
+    var cats = categories();
+    var preview = state.previews[item.id];
+    var imgSrc = preview || (item.image ? './' + item.image : '');
+    var status = state.uploadStatus[item.id];
+    var statusText = status ? status.text : (item.image ? '현재 사진: ' + item.image : '아직 사진이 없습니다');
+    var statusCls = status ? status.cls : '';
+    var catOptions = cats.map(function(c){
+      return '<option value="' + esc(c.id) + '"' + (c.id === item.category ? ' selected' : '') + '>' + esc(c.label) + '</option>';
+    }).join('');
+    if(item.category && !categoryDef(item.category)){
+      catOptions = '<option value="' + esc(item.category) + '" selected>' + esc(item.category) + '</option>' + catOptions;
+    }
+    var tagsValue = Array.isArray(item.tags) ? item.tags.map(function(t){ return '#' + String(t).replace(/^#+/, ''); }).join(' ') : String(item.tags || '');
+    var h = '';
+    h += '<article class="g-item' + (isOpen ? ' is-open' : '') + '" data-idx="' + idx + '" data-id="' + esc(item.id) + '">';
+    /* 헤더 */
+    h += '<div class="g-item-head">';
+    h += '<div class="g-thumb" data-thumb="' + esc(item.id) + '">';
+    h += imgSrc ? '<img src="' + esc(imgSrc) + '" alt="">' : '<span class="noimg">사진 없음</span>';
+    h += '<span class="g-thumb-badge"' + (item.isSample ? '' : ' hidden') + '>예시</span>';
+    h += '</div>';
+    h += '<div class="g-item-title">';
+    h += '<span class="g-num">' + (idx + 1) + '</span>';
+    h += '<strong data-role="title-preview"' + (item.title ? '' : ' class="is-empty"') + '>' + (item.title ? esc(item.title) : '(제목을 입력해 주세요)') + '</strong>';
+    h += '<span class="g-meta" data-role="meta-preview">' + esc([item.region || '지역', item.categoryLabel || '분류'].join(' · ')) + '</span>';
+    h += '</div></div>';
+    /* 버튼 */
+    h += '<div class="g-item-actions">';
+    h += '<button class="btn btn-ghost btn-sm" type="button" data-act="edit" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' + (isOpen ? '접기' : '수정') + '</button>';
+    h += '<span class="spacer"></span>';
+    h += '<button class="icon-btn" type="button" data-act="up" aria-label="위로 이동"' + (idx === 0 ? ' disabled' : '') + '>↑</button>';
+    h += '<button class="icon-btn" type="button" data-act="down" aria-label="아래로 이동"' + (idx === total - 1 ? ' disabled' : '') + '>↓</button>';
+    h += '<button class="btn btn-danger-ghost btn-sm" type="button" data-act="del">삭제</button>';
+    h += '</div>';
+    /* 삭제 확인 */
+    if(state.confirmDeleteId === item.id){
+      h += '<div class="confirm-row" role="group" aria-label="삭제 확인">';
+      h += '이 시공 사진을 목록에서 삭제할까요? ‘저장하고 웹 반영’을 누르기 전에는 홈페이지에 반영되지 않습니다.';
+      h += '<div class="row"><button class="btn btn-danger btn-sm" type="button" data-act="del-yes">삭제하기</button><button class="btn btn-ghost btn-sm" type="button" data-act="del-no">취소</button></div>';
+      h += '</div>';
+    }
+    /* 본문 */
+    h += '<div class="g-item-body"' + (isOpen ? '' : ' hidden') + '>';
+    h += '<div class="upload-row">';
+    h += '<label class="btn btn-ghost upload-btn"><span>' + (item.image ? '사진 바꾸기' : '사진 올리기') + '</span><input class="file-input" type="file" accept="image/*" data-act="photo" aria-label="시공 사진 고르기"></label>';
+    h += '<span class="upload-status ' + esc(statusCls) + '" role="status">' + esc(statusText) + '</span>';
+    h += '</div>';
+    h += '<p class="help" style="margin:-8px 0 0">휴대폰·PC에서 사진을 고르면 최대 1280px JPEG(품질 85%)로 줄여서 저장소에 바로 올립니다.</p>';
+    h += '<label class="field"><span class="label">제목</span><input type="text" data-gfield="title" value="' + esc(item.title || '') + '" autocomplete="off" placeholder="예: 소음 크던 욕실 환풍기, 전동댐퍼형으로 교체"></label>';
+    h += '<div class="form-grid">';
+    h += '<label class="field"><span class="label">지역</span><input type="text" data-gfield="region" value="' + esc(item.region || '') + '" autocomplete="off" placeholder="예: 안산 초지동"></label>';
+    h += '<label class="field"><span class="label">표시 분류</span><input type="text" data-gfield="categoryLabel" value="' + esc(item.categoryLabel || '') + '" autocomplete="off" placeholder="예: 욕실 환풍기"></label>';
+    h += '</div>';
+    h += '<label class="field"><span class="label">갤러리 필터 분류</span><select data-gfield="category">' + catOptions + '</select><span class="help">홈페이지 갤러리 위의 분야별 필터 버튼과 연결됩니다.</span></label>';
+    h += '<label class="field"><span class="label">해시태그</span><input type="text" data-gfield="tags" value="' + esc(tagsValue) + '" autocomplete="off" placeholder="#안산욕실환풍기 #초지동환풍기교체"><span class="help">카드 아래에 표시됩니다. 띄어쓰기로 구분하며 #은 없어도 됩니다.</span></label>';
+    h += '<label class="switch-row">';
+    h += '<input type="checkbox" data-gfield="hideSample"' + (item.isSample ? '' : ' checked') + '>';
+    h += '<span class="switch-ui" aria-hidden="true"></span>';
+    h += '<span class="switch-text"><b>예시 배지 숨기기 (실제 사진으로 전환)</b><small>체크하면 카드와 상세 화면에서 ‘예시 · 실제 사진 교체 예정’ 배지가 사라집니다. 실제 시공 사진을 올렸을 때 켜 주세요.</small></span>';
+    h += '</label>';
+    h += '<label class="field"><span class="label">시공 전 설명</span><textarea data-gfield="beforeText" rows="2" placeholder="시공 전 상태를 적어 주세요.">' + esc(item.beforeText || '') + '</textarea></label>';
+    h += '<label class="field"><span class="label">시공 후 설명</span><textarea data-gfield="afterText" rows="2" placeholder="시공 후 결과를 적어 주세요.">' + esc(item.afterText || '') + '</textarea></label>';
+    h += '<label class="field"><span class="label">작업 내용 (체크리스트)</span><textarea data-gfield="checklist" rows="3" placeholder="한 줄에 하나씩 적어 주세요.">' + esc(toList(item.checklist).join('\n')) + '</textarea><span class="help">한 줄에 하나씩 적으면 상세 화면의 ‘작업 내용’ 목록이 됩니다.</span></label>';
+    h += '<label class="field"><span class="label">검색 키워드</span><textarea data-gfield="keywords" rows="3" placeholder="쉼표 또는 줄바꿈으로 구분">' + esc(toList(item.keywords).join('\n')) + '</textarea><span class="help">쉼표(,) 또는 줄바꿈으로 구분합니다.</span></label>';
+    h += '<label class="field"><span class="label">사진 설명 (검색·접근성용 alt)</span><input type="text" data-gfield="alt" value="' + esc(item.alt || '') + '" autocomplete="off"><span class="help">비워 두면 ‘지역 + 분류 + 제목’으로 자동 사용합니다.</span></label>';
+    h += '</div>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderGallery(){
+    var list = $('galleryList');
+    if(!state.config){ list.innerHTML = ''; return; }
+    var g = state.config.gallery;
+    list.innerHTML = g.map(function(item, i){ return renderGalleryItem(item, i, g.length); }).join('');
+    $('galleryTabCount').textContent = String(g.length);
+  }
+
+  function itemIdOf(el){
+    var host = el && el.closest ? el.closest('.g-item') : null;
+    return host ? host.getAttribute('data-id') : null;
+  }
+  function itemIndexById(id){
+    var g = state.config ? state.config.gallery : [];
+    for(var i = 0; i < g.length; i++){ if(g[i].id === id) return i; }
+    return -1;
+  }
+
+  /* ══ 이미지 리사이즈·업로드 ═════════════════════════════ */
+  function resizeImage(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try{
+          URL.revokeObjectURL(url);
+        }catch(e){}
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if(!w || !h){ reject(new Error('이미지 크기를 읽지 못했습니다.')); return; }
+        var scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale));
+        var ch = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        canvas.toBlob(function(blob){
+          if(blob) resolve({ blob: blob, width: cw, height: ch });
+          else reject(new Error('이미지를 JPEG로 변환하지 못했습니다.'));
+        }, 'image/jpeg', JPEG_QUALITY);
+      };
+      img.onerror = function(){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        reject(new Error('이미지를 읽을 수 없습니다. JPG·PNG 사진을 선택해 주세요.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function uploadPhoto(file, id){
+    var idx = itemIndexById(id);
+    if(idx === -1) return;
+    var item = state.config.gallery[idx];
+    var host = document.querySelector('.g-item[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    var statusEl = host ? host.querySelector('.upload-status') : null;
+    function setStatus(text, cls){
+      if(statusEl){
+        statusEl.textContent = text;
+        statusEl.className = 'upload-status ' + (cls || '');
+      }
+    }
+    setStatus('사진을 줄이는 중…', '');
+    resizeImage(file).then(function(out){
+      setStatus('저장소에 올리는 중… (' + out.width + '×' + out.height + ', ' + Math.round(out.blob.size / 1024) + 'KB)', '');
+      return blobToB64(out.blob).then(function(b64){
+        var num = (String(item.id).match(/\d+/) || [String(idx + 1)])[0];
+        var names = [];
+        /* 새 사진이면 깔끔한 이름(gallery-N.jpg) 먼저 시도, 이미 있거나 교체면 겹치지 않는 이름 */
+        if(!item.image) names.push('gallery-' + num + '.jpg');
+        names.push('gallery-' + num + '-' + Date.now().toString(36) + '.jpg');
+        function tryName(i){
+          if(i >= names.length) return Promise.reject(new Error('사진 파일 이름을 정하지 못했습니다.'));
+          var name = names[i];
+          return gh('/contents/' + encodeURIComponent(name), {
+            method: 'PUT',
+            body: JSON.stringify({
+              message: '홈페이지 시공 사진 업로드: ' + name,
+              content: b64,
+              branch: BRANCH
+            })
+          }).then(function(){
+            return name;
+          }).catch(function(err){
+            if(err && err.status === 422) return tryName(i + 1);
+            throw err;
+          });
+        }
+        return tryName(0).then(function(name){
+          return { name: name, blob: out.blob, width: out.width, height: out.height };
+        });
+      });
+    }).then(function(res){
+      try{
+        if(state.previews[item.id]) URL.revokeObjectURL(state.previews[item.id]);
+      }catch(e){}
+      state.previews[item.id] = URL.createObjectURL(res.blob);
+      item.image = res.name;
+      state.uploadStatus[item.id] = {
+        text: '✓ 사진 업로드 완료: ' + res.name + ' (' + res.width + '×' + res.height + ') — ‘저장하고 웹 반영’을 눌러야 홈페이지에 적용됩니다.',
+        cls: 'ok'
+      };
+      renderGallery();
+      markDirty();
+      showToast('사진이 저장소에 올라갔습니다. 아래 ‘저장하고 웹 반영’을 눌러 주세요.');
+    }).catch(function(err){
+      state.uploadStatus[item.id] = {
+        text: '사진 업로드 실패: ' + (err.message || String(err)),
+        cls: 'err'
+      };
+      renderGallery();
+      showToast('사진을 올리지 못했습니다: ' + (err.message || String(err)), 6000);
+    });
+  }
+
+  /* ══ 갤러리 이벤트 (위임) ═══════════════════════════════ */
+  function handleGalleryClick(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!btn) return;
+    var act = btn.getAttribute('data-act');
+    if(act === 'photo') return; /* file input */
+    var id = itemIdOf(btn);
+    var idx = itemIndexById(id);
+    if(idx === -1) return;
+    var g = state.config.gallery;
+
+    if(act === 'edit'){
+      if(state.openIds.has(id)) state.openIds.delete(id); else state.openIds.add(id);
+      renderGallery();
+    } else if(act === 'up'){
+      if(idx > 0){
+        var tmp = g[idx - 1]; g[idx - 1] = g[idx]; g[idx] = tmp;
+        state.confirmDeleteId = null;
+        renderGallery(); markDirty();
+      }
+    } else if(act === 'down'){
+      if(idx < g.length - 1){
+        var t2 = g[idx + 1]; g[idx + 1] = g[idx]; g[idx] = t2;
+        state.confirmDeleteId = null;
+        renderGallery(); markDirty();
+      }
+    } else if(act === 'del'){
+      state.confirmDeleteId = id;
+      renderGallery();
+    } else if(act === 'del-no'){
+      state.confirmDeleteId = null;
+      renderGallery();
+    } else if(act === 'del-yes'){
+      g.splice(idx, 1);
+      state.openIds.delete(id);
+      state.confirmDeleteId = null;
+      renderGallery();
+      markDirty();
+      showToast('시공 사진을 목록에서 삭제했습니다. ‘저장하고 웹 반영’을 눌러야 홈페이지에 반영됩니다.');
+    }
+  }
+
+  function handleGalleryInput(e){
+    var el = e.target;
+    if(!el || !el.getAttribute) return;
+    var field = el.getAttribute('data-gfield');
+    if(!field) return;
+    var id = itemIdOf(el);
+    var idx = itemIndexById(id);
+    if(idx === -1) return;
+    var item = state.config.gallery[idx];
+
+    if(field === 'hideSample'){
+      item.isSample = !el.checked;
+      var host = el.closest('.g-item');
+      var badge = host ? host.querySelector('.g-thumb-badge') : null;
+      if(badge){ badge.hidden = !!el.checked; }
+    } else if(field === 'tags'){
+      item.tags = String(el.value || '').split(/[\s,]+/).map(function(t){ return t.replace(/^#+/, '').trim(); }).filter(Boolean);
+    } else if(field === 'checklist'){
+      item.checklist = String(el.value || '').split('\n').map(function(t){ return t.trim(); }).filter(Boolean);
+    } else if(field === 'keywords'){
+      item.keywords = String(el.value || '').split(/[\n,]+/).map(function(t){ return t.trim(); }).filter(Boolean);
+    } else if(field === 'category'){
+      var oldDef = categoryDef(item.category);
+      var newDef = categoryDef(el.value);
+      item.category = el.value;
+      if(newDef){
+        if(!item.categoryLabel || (oldDef && item.categoryLabel === oldDef.label)) item.categoryLabel = newDef.label;
+        item.field = newDef.field || DEFAULT_CATEGORY_FIELD[newDef.id] || item.field || '';
+      }
+      var host2 = el.closest('.g-item');
+      if(host2){
+        var labelInput = host2.querySelector('[data-gfield="categoryLabel"]');
+        if(labelInput) labelInput.value = item.categoryLabel || '';
+      }
+    } else {
+      item[field] = el.value;
+    }
+
+    var host3 = el.closest('.g-item');
+    if(host3){
+      var tp = host3.querySelector('[data-role="title-preview"]');
+      if(tp && field === 'title'){
+        tp.textContent = item.title ? item.title : '(제목을 입력해 주세요)';
+        tp.classList.toggle('is-empty', !item.title);
+      }
+      var mp = host3.querySelector('[data-role="meta-preview"]');
+      if(mp && (field === 'region' || field === 'categoryLabel' || field === 'category')){
+        mp.textContent = [item.region || '지역', item.categoryLabel || '분류'].join(' · ');
+      }
+    }
+    markDirty();
+  }
+
+  function handleGalleryChange(e){
+    var el = e.target;
+    if(!el || !el.getAttribute) return;
+    if(el.getAttribute('data-act') === 'photo' && el.files && el.files[0]){
+      var id = itemIdOf(el);
+      var file = el.files[0];
+      el.value = '';
+      if(id){ uploadPhoto(file, id); }
+    }
+  }
+
+  function addGalleryItem(){
+    if(!state.config) return;
+    var g = state.config.gallery;
+    var maxNum = 0;
+    g.forEach(function(it){
+      var m = String(it.id || '').match(/\d+/);
+      if(m){ maxNum = Math.max(maxNum, parseInt(m[0], 10) || 0); }
+    });
+    var cats = categories();
+    var def = cats[0] || { id:'fan', label:'욕실 환풍기', field:'fan' };
+    var item = {
+      id: 'photo-' + (maxNum + 1),
+      category: def.id,
+      categoryLabel: def.label,
+      field: def.field || DEFAULT_CATEGORY_FIELD[def.id] || 'fan',
+      title: '',
+      region: '',
+      image: '',
+      alt: '',
+      isSample: false,
+      tags: [],
+      beforeText: '',
+      afterText: '',
+      checklist: [],
+      keywords: []
+    };
+    g.push(item);
+    state.openIds.add(item.id);
+    state.confirmDeleteId = null;
+    renderGallery();
+    markDirty();
+    var host = document.querySelector('.g-item[data-id="' + item.id + '"]');
+    if(host){
+      try{ host.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ host.scrollIntoView(); }
+      var titleInput = host.querySelector('[data-gfield="title"]');
+      if(titleInput){ setTimeout(function(){ try{ titleInput.focus({preventScroll:true}); }catch(e){} }, 350); }
+      state.uploadStatus[item.id] = { text: '사진 올리기를 눌러 시공 사진을 골라 주세요.', cls: '' };
+      var st = host.querySelector('.upload-status');
+      if(st) st.textContent = '사진 올리기를 눌러 시공 사진을 골라 주세요.';
+    }
+  }
+
+  /* ══ 저장 ═══════════════════════════════════════════════ */
+  function validateConfig(){
+    var cfg = state.config || {};
+    var b = cfg.brand || {};
+    if(!String(b.name || '').trim()) return { msg: '상호를 입력해 주세요.', tab: 'info', focus: '[data-bind="brand.name"]' };
+    if(!String(b.phone || '').trim()) return { msg: '전화번호를 입력해 주세요.', tab: 'info', focus: '[data-bind="brand.phone"]' };
+    var digits = String(b.phone).replace(/[^0-9]/g, '');
+    if(digits.length < 9 || digits.length > 11) return { msg: '전화번호를 다시 확인해 주세요. (예: 010-9289-3696)', tab: 'info', focus: '[data-bind="brand.phone"]' };
+    var blog = String(b.blogUrl || '').trim();
+    if(blog && !/^https?:\/\//i.test(blog)) return { msg: '블로그 주소는 https:// 로 시작해야 합니다.', tab: 'info', focus: '[data-bind="brand.blogUrl"]' };
+    if(!String((cfg.hero || {}).title || '').trim()) return { msg: '히어로 제목을 입력해 주세요.', tab: 'info', focus: '[data-bind="hero.title"]' };
+    var g = cfg.gallery || [];
+    if(!g.length) return { msg: '시공 사진이 한 장도 없습니다. 사진을 추가하거나 내용을 다시 불러와 주세요.', tab: 'gallery' };
+    for(var i = 0; i < g.length; i++){
+      var it = g[i];
+      if(!String(it.title || '').trim()){
+        return { msg: (i + 1) + '번째 시공 사진의 제목을 입력해 주세요.', tab: 'gallery', itemId: it.id, field: 'title' };
+      }
+      if(!String(it.image || '').trim()){
+        return { msg: (i + 1) + '번째 시공 사진에 사진이 없습니다. 사진 올리기를 눌러 사진을 골라 주세요.', tab: 'gallery', itemId: it.id };
+      }
+    }
+    return null;
+  }
+
+  function focusInvalid(v){
+    switchTab(v.tab);
+    if(v.itemId){
+      state.openIds.add(v.itemId);
+      renderGallery();
+      var host = document.querySelector('.g-item[data-id="' + v.itemId + '"]');
+      if(host){
+        try{ host.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ host.scrollIntoView(); }
+        if(v.field === 'title'){
+          var inp = host.querySelector('[data-gfield="title"]');
+          if(inp){ setTimeout(function(){ try{ inp.focus({preventScroll:true}); }catch(e){} }, 350); }
+        }
+      }
+    } else if(v.focus){
+      var el = document.querySelector(v.focus);
+      if(el){ el.focus(); try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
+    }
+  }
+
+  var SAVED_MSG = '저장 완료! 약 30~60초 후 홈페이지에 반영됩니다.';
+
+  function saveConfig(){
+    if(state.saving || !state.config) return;
+    if(!state.dirty){
+      setSaveMsg('변경된 내용이 없습니다. 내용을 고친 뒤 다시 저장해 주세요.', '');
+      return;
+    }
+    var invalid = validateConfig();
+    if(invalid){
+      setSaveMsg(invalid.msg, 'err');
+      focusInvalid(invalid);
+      showToast(invalid.msg, 5000);
+      return;
+    }
+    state.saving = true;
+    updateSaveUI();
+    updateBar();
+    setSaveMsg('저장하는 중…', '');
+
+    var text = JSON.stringify(state.config, null, 2) + '\n';
+    var body = {
+      message: '홈페이지 내용 수정 (웹 관리자)',
+      content: utf8ToB64(text),
+      sha: state.sha,
+      branch: BRANCH
+    };
+    gh('/contents/' + encodeURIComponent(CONFIG_PATH), {
+      method: 'PUT',
+      body: JSON.stringify(body)
+    }).then(function(res){
+      if(res && res.content && res.content.sha) state.sha = res.content.sha;
+      state.dirty = false;
+      state.lastSavedAt = new Date();
+      state.confirmReload = false;
+      var stamp = timeText(state.lastSavedAt);
+      setSaveMsg(SAVED_MSG + ' (' + stamp + ' 저장)', 'ok');
+      $('lastSavedText').textContent = '마지막 저장: 오늘 ' + stamp + ' · GitHub Pages 반영까지 약 30~60초';
+      updateSaveUI();
+      updateBar();
+      showToast(SAVED_MSG, 6000);
+    }).catch(function(err){
+      var msg;
+      if(err && (err.status === 409 || err.status === 422)){
+        msg = '그 사이 다른 곳에서 먼저 저장되어 충돌이 났습니다. ‘저장소에서 최신 내용 다시 불러오기’를 누른 뒤 다시 시도해 주세요.';
+      } else if(err && err.status === 403){
+        msg = '저장 권한이 부족합니다. 토큰의 Contents 권한이 Read and write인지 확인해 주세요.';
+      } else if(err && err.status === 401){
+        msg = '토큰이 만료되었거나 올바르지 않습니다. 로그아웃 후 다시 로그인해 주세요.';
+      } else {
+        msg = '저장하지 못했습니다: ' + (err && err.message ? err.message : String(err));
+      }
+      setSaveMsg(msg, 'err');
+      showToast(msg, 6000);
+      updateSaveUI();
+      updateBar();
+    }).then(function(){
+      state.saving = false;
+      updateSaveUI();
+      updateBar();
+    });
+  }
+
+  /* ══ 이벤트 연결 ════════════════════════════════════════ */
+  /* 로그인 */
+  $('authForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var tok = $('tokenInput').value.trim();
+    if(!tok){
+      setAuthMsg('GitHub 토큰을 붙여넣어 주세요.', 'err');
+      $('tokenInput').focus();
+      return;
+    }
+    if(/\s/.test(tok)){
+      setAuthMsg('토큰에는 공백이나 줄바꿈이 없어야 합니다. 다시 복사해 붙여넣어 주세요.', 'err');
+      return;
+    }
+    $('authBtn').disabled = true;
+    $('authBtn').textContent = '토큰 확인 중…';
+    setAuthMsg('토큰을 확인하고 있습니다…', 'info');
+    login(tok, false).then(function(){
+      $('authBtn').disabled = false;
+      $('authBtn').textContent = '토큰 확인하고 시작';
+    });
+  });
+
+  $('logoutBtn').addEventListener('click', function(){ logout(false); });
+  $('retryLoadBtn').addEventListener('click', function(){
+    if(!state.token){ showAuth(); return; }
+    verifyToken(state.token).then(function(){ return loadRemoteConfig(); }).catch(function(err){
+      if(err && err.code === 'bad_token'){ logout(true); setAuthMsg(err.message, 'err'); }
+      else showLoadState('error', err.message || String(err));
+    });
+  });
+
+  /* 탭 */
+  var tablist = document.querySelector('.tabs');
+  tablist.addEventListener('click', function(e){
+    var tab = e.target.closest ? e.target.closest('.tab') : null;
+    if(!tab) return;
+    var name = tab.id.replace('tab-', '');
+    switchTab(name);
+  });
+  tablist.addEventListener('keydown', function(e){
+    var order = ['info', 'gallery', 'save'];
+    var i = order.indexOf(state.tab);
+    var next = null;
+    if(e.key === 'ArrowRight') next = order[(i + 1) % order.length];
+    else if(e.key === 'ArrowLeft') next = order[(i - 1 + order.length) % order.length];
+    else if(e.key === 'Home') next = order[0];
+    else if(e.key === 'End') next = order[order.length - 1];
+    if(next){
+      e.preventDefault();
+      switchTab(next);
+      $(TAB_IDS[next]).focus();
+    }
+  });
+
+  /* 기본 정보 입력 */
+  var editor = $('editor');
+  editor.addEventListener('input', function(e){
+    var el = e.target;
+    if(el && el.getAttribute && el.getAttribute('data-bind') && !el.matches('input[type="checkbox"]')){
+      setPath(state.config, el.getAttribute('data-bind'), el.value);
+      markDirty();
+    }
+  });
+
+  /* 갤러리 */
+  var galleryList = $('galleryList');
+  galleryList.addEventListener('click', handleGalleryClick);
+  galleryList.addEventListener('input', handleGalleryInput);
+  galleryList.addEventListener('change', function(e){
+    var el = e.target;
+    if(el && el.getAttribute && el.getAttribute('data-gfield') === 'category'){ handleGalleryInput(e); return; }
+    handleGalleryChange(e);
+  });
+  $('addGalleryBtn').addEventListener('click', addGalleryItem);
+
+  /* 저장 */
+  $('saveBtn').addEventListener('click', saveConfig);
+  $('barSaveBtn').addEventListener('click', saveConfig);
+
+  /* 다시 불러오기 */
+  $('reloadBtn').addEventListener('click', function(){
+    if(state.dirty && !state.confirmReload){
+      state.confirmReload = true;
+      $('reloadBtn').textContent = '변경사항 버리고 다시 불러오기 (한 번 더 누르기)';
+      if(state.reloadTimer) clearTimeout(state.reloadTimer);
+      state.reloadTimer = setTimeout(function(){
+        state.confirmReload = false;
+        $('reloadBtn').textContent = '저장소에서 최신 내용 다시 불러오기';
+      }, 6000);
+      return;
+    }
+    state.confirmReload = false;
+    loadRemoteConfig();
+  });
+
+  /* 페이지 이탈 경고 */
+  window.addEventListener('beforeunload', function(e){
+    if(state.dirty){
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  /* ══ 시작 ═══════════════════════════════════════════════ */
+  var savedToken = null;
+  try{ savedToken = localStorage.getItem(TOKEN_KEY); }catch(e){}
+  if(savedToken){
+    $('authBtn').disabled = true;
+    $('authBtn').textContent = '토큰 확인 중…';
+    setAuthMsg('저장된 토큰을 확인하고 있습니다…', 'info');
+    login(savedToken, true).then(function(){
+      $('authBtn').disabled = false;
+      $('authBtn').textContent = '토큰 확인하고 시작';
+    });
+  } else {
+    switchTab('info');
+  }
+})();
+</script>
+</body>
+</html>

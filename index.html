@@ -178,6 +178,15 @@ ul,ol{margin:0;padding:0;list-style:none}
   margin-top:20px;font-size:clamp(16px,2vw,20px);font-weight:500;
   color:#E6E8EB;letter-spacing:-0.02em;
 }
+.hero-notice{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  padding:9px 14px;border-radius:12px;max-width:100%;
+  background:rgba(0,123,255,.2);border:1px solid rgba(147,197,253,.5);
+  color:#EAF4FF;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.45;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.hero-notice::before{content:"";width:7px;height:7px;border-radius:50%;background:#93C5FD;flex:none}
+.hero-notice[hidden]{display:none}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero-tel{
   margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
@@ -794,7 +803,7 @@ body.photo-open{overflow:hidden}
         <path d="M6.8 13.6v14.2h18.4V13.6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
         <path d="M12.2 27.8v-7.2h7.6v7.2" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
       </svg>
-      <span class="brand-name">내지브로</span>
+      <span class="brand-name" data-bind="name">내지브로</span>
     </a>
 
     <nav class="main-nav" aria-label="시공 분야">
@@ -840,6 +849,7 @@ body.photo-open{overflow:hidden}
     <div class="hero-copy">
       <h1 id="heroTitle">쉽고 확실한 집수리<br>정답은 <span class="grad">내지브로</span></h1>
       <p class="hero-sub">견적부터 시공까지 내지브로가 알아서</p>
+      <p class="hero-notice" id="heroNotice" hidden>사진·현장 점검 무료 · 견적비 0원</p>
 
       <div class="hero-cta">
         <a class="pill pill-blue" href="tel:01092893696">
@@ -852,7 +862,7 @@ body.photo-open{overflow:hidden}
       </div>
 
       <div class="hero-tel">
-        <span>상담센터 <b>010-9289-3696</b></span>
+        <span>상담센터 <b data-phone>010-9289-3696</b></span>
         <a class="hero-sms" href="sms:01092893696" data-sms="plain">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M4.5 5.5h15v10.2H9.2L4.5 19.4V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -863,7 +873,7 @@ body.photo-open{overflow:hidden}
       </div>
     </div>
 
-    <p class="hero-area">서비스 제공 지역: 안산 · 시흥 · 화성 남양</p>
+    <p class="hero-area">서비스 제공 지역: <span data-bind="serviceAreas">안산 · 시흥 · 화성 남양</span></p>
   </div>
 </section>
 
@@ -1254,7 +1264,7 @@ body.photo-open{overflow:hidden}
       <div>
         <p class="pno">03</p>
         <h3>베테랑 팀장 책임 시공</h3>
-        <p class="pdesc">상담부터 시공, 마무리 확인까지 <b>윤영서 팀장이 직접</b> 갑니다. 시공한 부분의 하자는 1년간 무상으로 다시 봐 드립니다.</p>
+        <p class="pdesc">상담부터 시공, 마무리 확인까지 <b><span data-bind="manager">윤영서 팀장</span>이 직접</b> 갑니다. 시공한 부분의 하자는 1년간 무상으로 다시 봐 드립니다.</p>
       </div>
       <ul class="checks">
         <li><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.2L19 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>상담한 사람이 그대로 시공</li>
@@ -1275,7 +1285,7 @@ body.photo-open{overflow:hidden}
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 20c.8-3.8 3.7-6 7.2-6s6.4 2.2 7.2 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-        윤영서 팀장 책임 시공
+        <span data-bind="manager">윤영서 팀장</span> 책임 시공
       </li>
     </ul>
   </div>
@@ -1436,7 +1446,7 @@ body.photo-open{overflow:hidden}
     </div>
 
     <div class="cases-foot">
-      <a class="pill pill-line" href="https://blog.naver.com/youngseo831016" target="_blank" rel="noopener">
+      <a class="pill pill-line" href="https://blog.naver.com/youngseo831016" target="_blank" rel="noopener" data-blog-link>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6h8.2L19 8.4v12H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.8 3.8v4.8h4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12.4h7M9 15.8h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         네이버 블로그에서 시공 기록 보기
       </a>
@@ -1775,7 +1785,7 @@ body.photo-open{overflow:hidden}
 <section class="sec sec-alt" id="trust" aria-labelledby="trustTitle">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="trustTitle">편하게 맡기세요.<br>윤영서 팀장이 책임지니까요.</h2>
+      <h2 id="trustTitle">편하게 맡기세요.<br><span data-bind="manager">윤영서 팀장</span>이 책임지니까요.</h2>
       <p class="lead">실력보다 먼저 지켜야 하는 것은 <strong>말한 그대로</strong> 하는 일이라고 생각합니다.</p>
     </div>
 
@@ -1804,7 +1814,7 @@ body.photo-open{overflow:hidden}
         </span>
         <div>
           <h3>직접 책임 시공</h3>
-          <p>상담한 사람과 시공하는 사람이 같습니다. 현장을 다른 곳에 넘기지 않고 윤영서 팀장이 직접 마무리까지 확인합니다.</p>
+          <p>상담한 사람과 시공하는 사람이 같습니다. 현장을 다른 곳에 넘기지 않고 <span data-bind="manager">윤영서 팀장</span>이 직접 마무리까지 확인합니다.</p>
         </div>
       </article>
       <article class="trust-item">
@@ -2124,7 +2134,7 @@ body.photo-open{overflow:hidden}
       </a>
       <a class="pill pill-line" href="#quote">무료 견적 확인</a>
     </div>
-    <p class="tel">상담센터 <b>010-9289-3696</b></p>
+    <p class="tel">상담센터 <b data-phone>010-9289-3696</b></p>
   </div>
 </section>
 
@@ -2140,19 +2150,19 @@ body.photo-open{overflow:hidden}
           <path d="M6.8 13.6v14.2h18.4V13.6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
           <path d="M12.2 27.8v-7.2h7.6v7.2" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
         </svg>
-        <b>내지브로</b>
+        <b data-bind="name">내지브로</b>
       </div>
       <div class="foot-links">
-        <a href="tel:01092893696">전화 010-9289-3696</a>
-        <a href="https://blog.naver.com/youngseo831016" target="_blank" rel="noopener">네이버 블로그</a>
+        <a href="tel:01092893696" data-phone-prefix="전화 ">전화 010-9289-3696</a>
+        <a href="https://blog.naver.com/youngseo831016" target="_blank" rel="noopener" data-blog-link>네이버 블로그</a>
         <a href="#quote">무료 견적 확인</a>
       </div>
     </div>
     <p class="foot-info">
       종합 집수리 · 주방·욕실 수도꼭지·화장실·주방·욕실 환풍기·문·도배·장판·천장·바닥 몰딩·데코타일·방충망·옥상·외벽 방수<br>
-      상호: <b>내지브로</b> · 윤영서 팀장 · 사업자등록번호: <b>311-13-03038</b><br>
-      주소: <b>경기도 안산시 단원구 초지동 697-3번지 102호</b> · 서비스 지역: 안산 · 시흥 · 화성 남양<br>
-      전화: <a href="tel:01092893696">010-9289-3696</a> · <a href="https://blog.naver.com/youngseo831016" target="_blank" rel="noopener">blog.naver.com/youngseo831016</a>
+      상호: <b data-bind="name">내지브로</b> · <span data-bind="manager">윤영서 팀장</span> · 사업자등록번호: <b data-bind="businessNumber">311-13-03038</b><br>
+      주소: <b data-bind="address">경기도 안산시 단원구 초지동 697-3번지 102호</b> · 서비스 지역: <span data-bind="serviceAreas">안산 · 시흥 · 화성 남양</span><br>
+      전화: <a href="tel:01092893696" data-phone>010-9289-3696</a> · <a href="https://blog.naver.com/youngseo831016" target="_blank" rel="noopener" data-blog-link data-blog-text>blog.naver.com/youngseo831016</a>
     </p>
     <p class="foot-small">
       모든 시공 금액은 사진·현장 확인 후 시공 전에 확정합니다. 시공한 부분의 하자는 1년간 무상 A/S로 다시 봐 드립니다.
@@ -2216,7 +2226,7 @@ body.photo-open{overflow:hidden}
         </div>
         <div class="pv-cta">
           <button class="pill pill-blue" type="button" id="pvQuote">이 시공처럼 견적·문자 문의하기</button>
-          <a class="pv-tel" href="tel:01092893696">바로 전화 상담 <b>010-9289-3696</b></a>
+          <a class="pv-tel" href="tel:01092893696">바로 전화 상담 <b data-phone>010-9289-3696</b></a>
         </div>
       </aside>
     </div>
@@ -2234,6 +2244,23 @@ body.photo-open{overflow:hidden}
 <script>
 (function(){
   'use strict';
+
+  /* ── 브랜드·연락처 (site-config.json으로 덮어쓸 수 있음) ── */
+  var BRAND_NAME = '내지브로';
+  var PHONE_DISPLAY = '010-9289-3696';
+  var PHONE_DIGITS = '01092893696';
+  function formatPhone(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    var d = s.replace(/[^0-9]/g, '');
+    if(d.length === 11 && d.slice(0,2) === '01') return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+    if(d.length === 10 && d.slice(0,2) === '01') return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+    return s;
+  }
+  function escapeHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
 
   /* ── 라벨 ───────────────────────────────────────────────── */
   var FIELD_LABEL = {
@@ -2323,7 +2350,7 @@ body.photo-open{overflow:hidden}
   }
 
   /* ── 문자 링크 ──────────────────────────────────────────── */
-  var SMS_NUMBER = '01092893696';
+  var SMS_NUMBER = PHONE_DIGITS;
   /* 안드로이드는 ?body=, 아이폰은 &body= 형식을 받는다. */
   var SMS_SEP = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? '&' : '?';
   function smsHref(text){
@@ -2334,7 +2361,7 @@ body.photo-open{overflow:hidden}
   if(noteInput){ noteInput.value = state.note; }
 
   function buildMemo(){
-    var lines = ['[내지브로 집수리 견적 문의]'];
+    var lines = ['[' + BRAND_NAME + ' 집수리 견적 문의]'];
     lines.push('· 지역: ' + (regionText() || '아직 선택 안 함'));
     var names = state.fields.filter(function(f){ return FIELD_LABEL[f]; }).map(function(f){ return FIELD_LABEL[f]; });
     lines.push('· 분야: ' + (names.length ? names.join(', ') : '아직 선택 안 함'));
@@ -2628,13 +2655,13 @@ body.photo-open{overflow:hidden}
     if(withBody){
       var ok = copyText(buildMemo());
       showToast(ok
-        ? '문자 앱이 열리지 않으면 010-9289-3696으로 문자해 주세요. 보낼 문구를 복사했습니다.'
-        : '문자 앱이 열리지 않으면 010-9289-3696으로 문자해 주세요. 상담 문구는 화면에서 길게 눌러 복사할 수 있어요.');
+        ? '문자 앱이 열리지 않으면 ' + PHONE_DISPLAY + '으로 문자해 주세요. 보낼 문구를 복사했습니다.'
+        : '문자 앱이 열리지 않으면 ' + PHONE_DISPLAY + '으로 문자해 주세요. 상담 문구는 화면에서 길게 눌러 복사할 수 있어요.');
     } else {
-      var okNum = copyText('010-9289-3696');
+      var okNum = copyText(PHONE_DISPLAY);
       showToast(okNum
-        ? '문자 앱이 열리지 않으면 010-9289-3696으로 문자해 주세요. 번호를 복사했습니다.'
-        : '문자 앱이 열리지 않으면 010-9289-3696으로 문자해 주세요.');
+        ? '문자 앱이 열리지 않으면 ' + PHONE_DISPLAY + '으로 문자해 주세요. 번호를 복사했습니다.'
+        : '문자 앱이 열리지 않으면 ' + PHONE_DISPLAY + '으로 문자해 주세요.');
     }
   }, true);
 
@@ -2644,22 +2671,30 @@ body.photo-open{overflow:hidden}
   var gcards = Array.prototype.slice.call(document.querySelectorAll('.gcard'));
   var gtabs = Array.prototype.slice.call(document.querySelectorAll('.gtab'));
   var gEmpty = document.getElementById('galleryEmpty');
+  var gGrid = document.getElementById('galleryGrid');
+  var gtabsWrap = document.querySelector('.gtabs');
+  var currentFilter = 'all';
 
   function applyGalleryFilter(filter){
+    currentFilter = filter || 'all';
     gtabs.forEach(function(tab){
-      tab.setAttribute('aria-selected', String(tab.dataset.filter === filter));
+      tab.setAttribute('aria-selected', String(tab.dataset.filter === currentFilter));
     });
     var shown = 0;
     gcards.forEach(function(card){
-      var on = filter === 'all' || card.dataset.cat === filter;
+      var on = currentFilter === 'all' || card.dataset.cat === currentFilter;
       card.hidden = !on;
       if(on){ shown++; }
     });
     if(gEmpty){ gEmpty.hidden = shown !== 0; }
   }
-  gtabs.forEach(function(tab){
-    tab.addEventListener('click', function(){ applyGalleryFilter(tab.dataset.filter); });
-  });
+  if(gtabsWrap){
+    gtabsWrap.addEventListener('click', function(e){
+      var tab = e.target && e.target.closest ? e.target.closest('.gtab') : null;
+      if(!tab || !gtabsWrap.contains(tab)) return;
+      applyGalleryFilter(tab.dataset.filter);
+    });
+  }
   applyGalleryFilter('all');
 
   /* ── 시공 사진 상세 보기 (해시 #photo-N ↔ history 연동) ── */
@@ -2823,6 +2858,185 @@ body.photo-open{overflow:hidden}
     }
   });
 
+
+  /* ── site-config.json 반영 (불러오지 못하면 내장 HTML 그대로) ── */
+  var DEFAULT_CATEGORY_FIELD = { fan:'fan', paper:'paper', molding:'molding_ceiling', deco:'deco', waterproof:'roof', bathkitchen:'bath' };
+
+  function buildGalleryCard(item){
+    var id = String(item.id || '');
+    var cat = String(item.category || 'fan');
+    var field = String(item.field || DEFAULT_CATEGORY_FIELD[cat] || '');
+    var region = String(item.region || '');
+    var kind = String(item.categoryLabel || '');
+    var title = String(item.title || '');
+    var image = String(item.image || '');
+    var alt = String(item.alt || [region, kind, title].filter(Boolean).join(' '));
+    var tags = Array.isArray(item.tags) ? item.tags : String(item.tags || '').split(/[\s,]+/);
+    tags = tags.map(function(t){ return String(t).replace(/^#+/, '').trim(); }).filter(Boolean);
+    var work = Array.isArray(item.checklist) ? item.checklist : String(item.checklist || '').split('\n');
+    work = work.map(function(t){ return String(t).trim(); }).filter(Boolean);
+    var keywords = Array.isArray(item.keywords) ? item.keywords : String(item.keywords || '').split(/[\n,]+/);
+    keywords = keywords.map(function(t){ return String(t).trim(); }).filter(Boolean);
+    var isSample = item.isSample !== false && item.isSample !== 'false' && item.isSample !== 0;
+    var aria = (region ? region + ' ' : '') + (kind || '시공') + ' 사진 자세히 보기';
+    var h = '';
+    h += '<article class="gcard" data-cat="' + escapeHtml(cat) + '" data-id="' + escapeHtml(id) + '" data-field="' + escapeHtml(field) + '"' + (isSample ? '' : ' data-sample="0"') + '>';
+    h += '<a class="gcard-link" href="#' + escapeHtml(id) + '" aria-label="' + escapeHtml(aria) + '">';
+    h += '<div class="gthumb">';
+    h += '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(alt) + '" width="1280" height="960" loading="lazy" decoding="async">';
+    if(isSample){ h += '<span class="gsample">예시 · 실제 사진 교체 예정</span>'; }
+    h += '</div><div class="gbody">';
+    h += '<p class="gmeta"><span class="gplace">' + escapeHtml(region) + '</span><span class="gkind">' + escapeHtml(kind) + '</span></p>';
+    h += '<h3>' + escapeHtml(title) + '</h3>';
+    h += '<p class="gtags">' + tags.map(function(t){ return '#' + escapeHtml(t); }).join(' ') + '</p>';
+    h += '</div></a>';
+    h += '<template class="gdetail">';
+    h += '<p class="gd-before">' + escapeHtml(item.beforeText || '') + '</p>';
+    h += '<p class="gd-after">' + escapeHtml(item.afterText || '') + '</p>';
+    h += '<ul class="gd-work">' + work.map(function(t){ return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul>';
+    h += '<ul class="gd-keywords">' + keywords.map(function(t){ return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul>';
+    h += '</template></article>';
+    return h;
+  }
+
+  function renderGalleryFromConfig(list){
+    if(!gGrid || !Array.isArray(list)) return;
+    var clean = list.filter(function(it){ return it && typeof it === 'object'; });
+    gGrid.innerHTML = clean.map(buildGalleryCard).join('');
+    gtabs.forEach(function(tab){
+      var f = tab.dataset.filter;
+      var n = f === 'all' ? clean.length : clean.filter(function(it){ return String(it.category || 'fan') === f; }).length;
+      var c = tab.querySelector('.gcount');
+      if(c){ c.textContent = String(n); }
+    });
+    gcards = Array.prototype.slice.call(document.querySelectorAll('.gcard'));
+    applyGalleryFilter(currentFilter);
+    syncPhotoFromHash();
+  }
+
+  function applySiteConfig(cfg){
+    if(!cfg || typeof cfg !== 'object') return;
+    var b = cfg.brand || {};
+    var name = typeof b.name === 'string' ? b.name.trim() : '';
+    var manager = typeof b.manager === 'string' ? b.manager.trim() : '';
+    var phone = typeof b.phone === 'string' ? b.phone.trim() : '';
+    var blogUrl = typeof b.blogUrl === 'string' ? b.blogUrl.trim() : '';
+    var bizNo = typeof b.businessNumber === 'string' ? b.businessNumber.trim() : '';
+    var address = typeof b.address === 'string' ? b.address.trim() : '';
+    var areas = typeof b.serviceAreas === 'string' ? b.serviceAreas.trim() : '';
+
+    if(name){
+      BRAND_NAME = name;
+      document.querySelectorAll('[data-bind="name"]').forEach(function(el){ el.textContent = name; });
+      var brandLink = document.querySelector('a.brand');
+      if(brandLink){ brandLink.setAttribute('aria-label', name + ' 처음으로'); }
+      document.title = name + ' 집수리';
+      baseTitle = document.title;
+      var ldName = document.querySelector('script[type="application/ld+json"]');
+      if(ldName){
+        try{
+          var ldObj = JSON.parse(ldName.textContent);
+          if(ldObj){ ldObj.name = name + ' 집수리'; ldName.textContent = JSON.stringify(ldObj); }
+        }catch(e){}
+      }
+    }
+    if(manager){
+      document.querySelectorAll('[data-bind="manager"]').forEach(function(el){ el.textContent = manager; });
+      var author = document.querySelector('meta[name="author"]');
+      if(author){ author.setAttribute('content', (name || BRAND_NAME) + ' ' + manager); }
+    }
+    if(bizNo){
+      document.querySelectorAll('[data-bind="businessNumber"]').forEach(function(el){ el.textContent = bizNo; });
+    }
+    if(address){
+      document.querySelectorAll('[data-bind="address"]').forEach(function(el){ el.textContent = address; });
+      var lds = document.querySelector('script[type="application/ld+json"]');
+      if(lds){
+        try{
+          var ldo = JSON.parse(lds.textContent);
+          if(ldo && ldo.address){ ldo.address.streetAddress = address; lds.textContent = JSON.stringify(ldo); }
+        }catch(e){}
+      }
+    }
+    if(areas){
+      document.querySelectorAll('[data-bind="serviceAreas"]').forEach(function(el){ el.textContent = areas; });
+    }
+    if(phone){
+      PHONE_DISPLAY = formatPhone(phone);
+      PHONE_DIGITS = PHONE_DISPLAY.replace(/[^0-9]/g, '') || phone.replace(/[^0-9]/g, '');
+      SMS_NUMBER = PHONE_DIGITS;
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+        a.setAttribute('href', 'tel:' + PHONE_DIGITS);
+      });
+      document.querySelectorAll('a[data-sms="plain"]').forEach(function(a){
+        a.setAttribute('href', 'sms:' + PHONE_DIGITS);
+      });
+      document.querySelectorAll('[data-phone]').forEach(function(el){ el.textContent = PHONE_DISPLAY; });
+      document.querySelectorAll('[data-phone-prefix]').forEach(function(el){
+        el.textContent = (el.getAttribute('data-phone-prefix') || '') + PHONE_DISPLAY;
+      });
+      var ld = document.querySelector('script[type="application/ld+json"]');
+      if(ld && /^010/.test(PHONE_DIGITS)){
+        try{
+          var obj = JSON.parse(ld.textContent);
+          obj.telephone = '+82-' + PHONE_DIGITS.slice(1,3) + '-' + PHONE_DIGITS.slice(3,7) + '-' + PHONE_DIGITS.slice(7);
+          ld.textContent = JSON.stringify(obj);
+        }catch(e){}
+      }
+      try{ render(false); }catch(e){}
+    }
+    if(blogUrl){
+      document.querySelectorAll('a[data-blog-link]').forEach(function(a){
+        a.setAttribute('href', blogUrl);
+      });
+      var pretty = blogUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+      document.querySelectorAll('[data-blog-text]').forEach(function(el){ el.textContent = pretty; });
+    }
+    var hero = cfg.hero || {};
+    if(typeof hero.title === 'string' && hero.title.trim()){
+      var heroTitle = document.getElementById('heroTitle');
+      if(heroTitle){
+        var lines = hero.title.replace(/\r\n?/g, '\n').split('\n');
+        heroTitle.innerHTML = lines.map(function(line){
+          var safe = escapeHtml(line);
+          if(BRAND_NAME){
+            var safeName = escapeHtml(BRAND_NAME);
+            if(safe.indexOf(safeName) !== -1){
+              safe = safe.split(safeName).join('<span class="grad">' + safeName + '</span>');
+            }
+          }
+          return safe;
+        }).join('<br>');
+      }
+    }
+    if(typeof hero.subtitle === 'string' && hero.subtitle.trim()){
+      var heroSub = document.querySelector('.hero-sub');
+      if(heroSub){ heroSub.textContent = hero.subtitle.trim(); }
+    }
+    if(typeof hero.notice === 'string'){
+      var notice = document.getElementById('heroNotice');
+      if(notice){
+        var text = hero.notice.trim();
+        notice.textContent = text;
+        notice.hidden = !text;
+      }
+    }
+    if(Array.isArray(cfg.gallery)){
+      renderGalleryFromConfig(cfg.gallery);
+    }
+  }
+
+  function loadSiteConfig(){
+    if(typeof fetch !== 'function') return;
+    var url = './site-config.json?v=' + Date.now();
+    fetch(url, {cache:'no-store'}).then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(cfg){
+      applySiteConfig(cfg);
+    }).catch(function(){ /* 내장 HTML 그대로 사용 */ });
+  }
+  loadSiteConfig();
 
   syncPhotoFromHash();
 })();
